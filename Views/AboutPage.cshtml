@@ -1,20 +1,29 @@
-@* About (spec §9): Galit's full family text is still to come; nothing may be added that she did not provide. *@
+@* About (spec §9): Galit's full family text goes in "הטקסט המלא"; nothing may be added that she did not provide. *@
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
 @{
     Layout = "Shared/_Layout.cshtml";
-    ViewData["Title"] = "אודות";
+    ViewData["Title"] = Model.Name;
     ViewData["MainClass"] = "container section-pad";
+    var body = Model.Value<Umbraco.Cms.Core.Strings.IHtmlEncodedString>("body")?.ToHtmlString();
+    var closing = Recipes.Text(Model, "closingText");
+    var signature = Recipes.Text(Model, "signature");
 }
 <article class="about">
-  <span class="eyebrow">משפחת ברודו</span>
-  <h1>אודות</h1>
-  <p class="lead">אנחנו משפחת ברודו (כן, עדיין לא קשור לרותי 😊) — משפחה שמבשלת, מארחת ובעיקר אוהבת לאכול. אצלנו המטבח תמיד עובד — מתכונים שעברו במשפחה כבר דורות לצד ניסיונות, המצאות ומתכונים חדשים.</p>
-  <p class="placeholder">[כאן ייכנס הטקסט המשפחתי המלא של גלית: על המשפחה, על האהבה לבישול ולאירוח, על המתכונים שעברו במשפחה, על הבישול המשותף של גלית ורני, על הילדים ועל הסיבה להקמת האתר.]</p>
-  <div class="rule"></div>
-  <blockquote class="signoff">
-    <p>האתר הזה הוא בשבילנו ובשבילכם, באהבה רבה. אתם מוזמנים לחפש, לבשל, ליהנות — וגם להוסיף מתכונים משלכם.</p>
-    <footer>אוהבת, גלית</footer>
-  </blockquote>
+  @if (Recipes.Text(Model, "eyebrow") is { } eyebrow) {<span class="eyebrow">@eyebrow</span>}
+  <h1>@Model.Name</h1>
+  @if (Recipes.Text(Model, "lead") is { } lead) {<p class="lead">@lead</p>}
+  @if (!string.IsNullOrWhiteSpace(body))
+  {
+    <div class="about-body">@Html.Raw(body)</div>
+  }
+  @if (closing is not null || signature is not null)
+  {
+    <div class="rule"></div>
+    <blockquote class="signoff">
+      @if (closing is not null) {<p>@closing</p>}
+      @if (signature is not null) {<footer>@signature</footer>}
+    </blockquote>
+  }
   <div class="about-actions">
     <a class="btn-pill navy" href="@Umbraco.SectionUrl("RecipesPage")">לכל המתכונים</a>
     <a class="btn-pill orange" href="@Umbraco.SectionUrl("AddRecipePage")">רוצים להוסיף מתכון?</a>

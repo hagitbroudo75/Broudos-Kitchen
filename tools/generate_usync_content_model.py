@@ -8,7 +8,6 @@ import uuid
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-BLOCK_LABELS = {}
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -88,24 +87,118 @@ def blocks(alias, name, allowed, tab="content"):
     return field(alias, name, "blockList", tab, allowed)
 
 
-BLOCKS = {}
+def tags(alias, name, tab="content"):
+    return field(alias, name, "tags", tab)
 
-# Stage A: the pages only (the views hold static sample data). Recipe fields come in stage C.
+
+def picker(alias, name, document_type, tab="content"):
+    # Several documents of one type (e.g. the recipe's categories)
+    return field(alias, name, "picker", tab, document_type)
+
+
+# Labels are in Hebrew: the site is managed by Galit, in Hebrew.
+BLOCKS = {
+    "IngredientGroupBlock": {"name": "קבוצת חומרים", "label": "{=groupName}", "fields": [
+        text("groupName", "שם הקבוצה (למשל: לבצק). ריק = בלי כותרת"),
+        blocks("items", "חומרים", ["IngredientBlock"]),
+    ]},
+    "IngredientBlock": {"name": "חומר", "label": "{=name}", "fields": [
+        text("name", "חומר"),
+        decimal("quantity", "כמות (מספר, משתנה בהתאמת כמויות)", step="0.01"),
+        text("quantityText", "כמות כטקסט (למשל: לפי הטעם, לא משתנה)"),
+        text("unit", "יחידה (למשל: גרם, כפות)"),
+        text("note", "הערה (למשל: לא חובה)"),
+    ]},
+    "StepBlock": {"name": "שלב", "label": "{=text}", "fields": [
+        area("text", "השלב"),
+    ]},
+}
+
+URL_NAME = text("umbracoUrlName", "כתובת העמוד באנגלית (למשל: challah). ריק = לפי השם", "settings")
+LIST_INTRO = [text("eyebrow", "כותרת עליונה קטנה"), area("intro", "טקסט פתיחה")]
+
+DIFFICULTIES = ["קלה", "בינונית", "מאתגרת"]
+KASHRUT = ["בשרי", "חלבי", "פרווה"]
+VISIBILITY = ["רק אני", "המאגר המשפחתי"]
+STATUSES = ["טיוטה", "ממתין לאישור", "פורסם", "נדחה", "בארכיון"]
+
 DOCUMENTS = {
-    "HomePage": {"name": "Home Page", "root": True, "icon": "icon-home"},
-    "AboutPage": {"name": "About Page", "icon": "icon-user"},
-    "RecipesPage": {"name": "All Recipes", "icon": "icon-book-alt"},
-    "RecipePage": {"name": "Recipe", "icon": "icon-food"},
-    "CategoriesPage": {"name": "Categories", "icon": "icon-tags"},
-    "FoundOnlinePage": {"name": "Found Online", "icon": "icon-link"},
-    "MyRecipeBookPage": {"name": "My Recipe Book", "icon": "icon-bookmark"},
-    "AddRecipePage": {"name": "Add Recipe", "icon": "icon-add"},
+    "HomePage": {"name": "עמוד הבית", "root": True, "icon": "icon-home", "fields": [
+        image("heroImage", "תמונת המטבח", "hero"),
+        text("heroImageAlt", "תיאור התמונה (לקוראי מסך)", "hero"),
+        text("searchPlaceholder", "הטקסט בשורת החיפוש", "hero"),
+        area("popularSearches", "חיפושים פופולריים (אחד בכל שורה, למשל #שבת)", "hero"),
+        area("introText", "טקסט ההיכרות", "intro"),
+        text("recipesButtonTitle", "כפתור ימני: כותרת", "buttons"),
+        text("recipesButtonText", "כפתור ימני: טקסט", "buttons"),
+        text("linksButtonTitle", "כפתור אמצעי: כותרת", "buttons"),
+        text("linksButtonText", "כפתור אמצעי: טקסט", "buttons"),
+        text("addButtonTitle", "כפתור שמאלי: כותרת", "buttons"),
+        text("addButtonText", "כפתור שמאלי: טקסט", "buttons"),
+        text("featuredEyebrow", "כותרת עליונה קטנה", "featured"),
+        text("featuredTitle", "כותרת", "featured"),
+        picker("featuredRecipes", "המתכונים הנבחרים (לפי הסדר)", "RecipePage", "featured"),
+    ]},
+    "AboutPage": {"name": "אודות", "icon": "icon-user", "fields": [
+        text("eyebrow", "כותרת עליונה קטנה"),
+        area("lead", "פסקת פתיחה"),
+        field("body", "הטקסט המלא", "richtext"),
+        area("closingText", "טקסט הסיום"),
+        text("signature", "חתימה"),
+        URL_NAME,
+    ]},
+    "RecipesPage": {"name": "כל המתכונים", "icon": "icon-book-alt", "fields": [text("eyebrow", "כותרת עליונה קטנה"), URL_NAME]},
+    "RecipePage": {"name": "מתכון", "icon": "icon-food", "fields": [
+        text("ownerName", "מתכון של (למשל: סבתא עתליה)"),
+        text("creditText", "קרדיט (למשל: בהשראת מתכון של...)"),
+        text("creditUrl", "קישור לקרדיט"),
+        picker("categories", "קטגוריות", "CategoryPage"),
+        tags("tags", "תגיות (בלי #)"),
+        image("mainImage", "תמונה ראשית"),
+        text("mainImageAlt", "תיאור התמונה (ריק = שם המתכון)"),
+        field("gallery", "תמונות נוספות", "multiImage"),
+        decimal("yieldQuantity", "כמות: מספר (למשל 2)", "facts", step="0.01"),
+        text("yieldText", "כמות: טקסט (למשל: חלות גדולות)", "facts"),
+        text("totalTime", "זמן כולל (למשל: 4–5 שעות)", "facts"),
+        dropdown("difficulty", "רמת קושי", DIFFICULTIES, "facts"),
+        dropdown("kashrut", "כשרות", KASHRUT, "facts"),
+        blocks("ingredientGroups", "קבוצות חומרים", ["IngredientGroupBlock"], "ingredients"),
+        area("scaleNote", "הערה כשמשנים כמויות (למשל: זמני האפייה לא השתנו)", "ingredients"),
+        blocks("steps", "שלבי ההכנה", ["StepBlock"], "method"),
+        area("ownerNotes", "הערות של בעל המתכון (אחת בכל שורה)", "method"),
+        area("tip", "טיפ", "method"),
+        dropdown("visibility", "מי רואה את המתכון (יופעל בשלב ב׳)", VISIBILITY, "settings"),
+        dropdown("status", "סטטוס", STATUSES, "settings"),
+        date("publishedDate", "תאריך פרסום", "settings"),
+        date("contentUpdatedDate", "תאריך עדכון", "settings"),
+        URL_NAME,
+    ]},
+    "CategoriesPage": {"name": "קטגוריות", "icon": "icon-tags", "fields": [text("eyebrow", "כותרת עליונה קטנה"), URL_NAME]},
+    "CategoryPage": {"name": "קטגוריה", "icon": "icon-tag", "template": False, "fields": [
+        image("image", "תמונה (ריק = תמונה של מתכון מהקטגוריה)"),
+    ]},
+    "FoundOnlinePage": {"name": "מצאנו ברשת ואהבנו", "icon": "icon-link", "fields": LIST_INTRO + [URL_NAME]},
+    "FoundOnlineItem": {"name": "המלצה מהרשת", "icon": "icon-link", "template": False, "fields": [
+        text("sourceName", "שם היוצר או האתר"),
+        text("url", "קישור למתכון המקורי"),
+        picker("categories", "קטגוריות", "CategoryPage"),
+        area("note", "הערה אישית"),
+        text("addedBy", "נוסף על ידי"),
+        date("addedDate", "תאריך הוספה"),
+    ]},
+    "MyRecipeBookPage": {"name": "ספר המתכונים שלי", "icon": "icon-bookmark", "fields": [text("eyebrow", "כותרת עליונה קטנה"), URL_NAME]},
+    "AddRecipePage": {"name": "הוספת מתכון", "icon": "icon-add", "fields": LIST_INTRO + [URL_NAME]},
 }
 
 PARENTAGE = {
     "HomePage": ["AboutPage", "RecipesPage", "CategoriesPage", "FoundOnlinePage", "MyRecipeBookPage", "AddRecipePage"],
     "RecipesPage": ["RecipePage"],
+    "CategoriesPage": ["CategoryPage"],
+    "FoundOnlinePage": ["FoundOnlineItem"],
 }
+
+TAB_NAMES = {"content": "תוכן", "hero": "תמונה וחיפוש", "intro": "טקסט היכרות", "buttons": "כפתורים", "featured": "מתכונים נבחרים",
+             "facts": "נתונים", "ingredients": "חומרים", "method": "אופן ההכנה", "settings": "הגדרות"}
 
 
 EDITOR_MAP = {
@@ -123,6 +216,8 @@ EDITOR_MAP = {
     "contentPickerMultiple": "Umbraco.MultiNodeTreePicker",
     "dropdown": "Umbraco.DropDown.Flexible",
     "blockList": "Umbraco.BlockList",
+    "tags": "Umbraco.Tags",
+    "picker": "Umbraco.MultiNodeTreePicker",
 }
 
 
@@ -167,19 +262,22 @@ def ensure_data_types():
             item["dataTypeKey"] = DATA_TYPES_BY_EDITOR[editor_alias]["key"]
         elif editor == "contentPickerMultiple":
             item["dataTypeKey"] = create_data_type(name, editor_alias, "Umb.PropertyEditorUi.MultiDocumentPicker", {"minNumber": 0, "maxNumber": 0})
+        elif editor == "picker":
+            item["dataTypeKey"] = create_data_type(f"{PREFIX} - {item['options']} picker", editor_alias, "Umb.PropertyEditorUi.ContentPicker", {
+                "minNumber": 0, "maxNumber": 0, "startNode": {"type": "content"}, "filter": key_for("contenttype:" + item["options"]), "showOpenButton": False, "ignoreUserStartNodes": False})
         elif editor == "multiImage":
             item["dataTypeKey"] = create_data_type(name, editor_alias, "Umb.PropertyEditorUi.MediaPicker", {"multiple": True, "validationLimit": {"min": 0}})
         elif editor == "blockList":
             item["dataTypeKey"] = create_data_type(name, editor_alias, "Umb.PropertyEditorUi.BlockList", {
-                "blocks": [{"contentElementTypeKey": key_for("contenttype:" + block), "label": BLOCK_LABELS.get(block, "{=heading}"), "editorSize": "medium", "forceHideContentEditorInOverlay": False} for block in item["options"]],
+                "blocks": [{"contentElementTypeKey": key_for("contenttype:" + block), "label": BLOCKS[block]["label"], "editorSize": "medium", "forceHideContentEditorInOverlay": False} for block in item["options"]],
                 "validationLimit": {},
                 "useSingleBlockMode": False,
                 "useLiveEditing": False,
                 "useInlineEditingAsDefault": False,
             })
 
-    for alias, fields in BLOCKS.items():
-        for item in fields:
+    for alias, spec in BLOCKS.items():
+        for item in spec["fields"]:
             configure_field(alias, item)
     for alias, document in DOCUMENTS.items():
         for item in document.get("fields", []):
@@ -221,7 +319,7 @@ def build_content_type(alias, spec, element=False):
         groups.setdefault(item["tab"], []).append(item)
 
     tabs = ET.SubElement(root, "Tabs")
-    tab_names = {"content": "Content", "details": "Details", "media": "Images", "updates": "Updates and results", "company": "Company and footer", "navigation": "Navigation", "seo": "SEO", "settings": "Settings"}
+    tab_names = TAB_NAMES
     for sort, tab_alias in enumerate(groups, start=1):
         tab = ET.SubElement(tabs, "Tab")
         ET.SubElement(tab, "Key").text = key_for(f"tab:{alias}:{tab_alias}")
@@ -268,11 +366,11 @@ def build_template(alias):
 def main():
     ensure_data_types()
     for alias, spec in DOCUMENTS.items():
-        if not spec.get("composition"):
+        if not spec.get("composition") and spec.get("template", True):
             spec["template"] = True
             build_template(alias)
     for alias, spec in BLOCKS.items():
-        build_content_type(alias, {"name": alias, "fields": spec}, element=True)
+        build_content_type(alias, {"name": spec["name"], "fields": spec["fields"]}, element=True)
     for alias, spec in DOCUMENTS.items():
         build_content_type(alias, spec)
 

@@ -1,0 +1,7 @@
+@* Page heading: the small eyebrow and intro fields, and the page name as the title. *@
+@model IPublishedContent
+<div>
+  @if (Recipes.Text(Model, "eyebrow") is { } eyebrow) {<span class="eyebrow">@eyebrow</span>}
+  <h1>@Model.Name</h1>
+  @if (Model.HasProperty("intro") && Recipes.Text(Model, "intro") is { } intro) {<p class="page-lead">@intro</p>}
+</div>

@@ -1,21 +1,20 @@
-@* My recipe book (spec §28, V1 parts only). Stage A: an example of how it looks for Galit, with sample statuses. *@
+@* My recipe book (spec §28, V1 parts only). Until members exist (stage B) it shows, as an example, the recipes whose
+   owner is Galit, with the status badge from each recipe's settings. *@
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
 @{
     Layout = "Shared/_Layout.cshtml";
-    ViewData["Title"] = "ספר המתכונים שלי";
+    ViewData["Title"] = Model.Name;
     ViewData["MainClass"] = "container section-pad";
-    var mine = SampleData.Recipes.Where(recipe => recipe.Owner == "גלית").ToList();
-    var favourites = SampleData.Recipes.Where(recipe => recipe.Slug is "challah" or "honey-cake").ToList();
-    // Sample statuses, to show the three badges
-    var status = new Dictionary<string, (string Label, string Css)>
+    var mine = Umbraco.AllRecipes().Where(recipe => recipe.Owner == "גלית").ToList();
+    (string Label, string Css) Status(Recipe recipe)
     {
-        ["asian-pulled-beef"] = ("רק אני", "private"),
-        ["orange-soup"] = ("במאגר המשותף", "shared"),
-        ["steamed-bao-buns"] = ("ממתין לאישור", "pending"),
-    };
+        var status = Recipes.Text(recipe.Page, "status");
+        if (status is "ממתין לאישור" or "טיוטה" or "נדחה") return (status, "pending");
+        return Recipes.Text(recipe.Page, "visibility") == "המאגר המשפחתי" ? ("במאגר המשפחתי", "shared") : ("רק אני", "private");
+    }
 }
 <div class="page-head">
-  <div><span class="eyebrow">האזור שלי</span><h1>ספר המתכונים שלי</h1></div>
+  @await Html.PartialAsync("PageHead", Model)
   <div class="page-tools">
     <label for="s" class="sr-only">חיפוש בספר שלי</label><input id="s" class="field search-field" type="search" placeholder="חיפוש בספר המתכונים שלי..." data-search-input>
     <a class="btn-pill orange" href="@Umbraco.SectionUrl("AddRecipePage")">+ מתכון חדש</a>
@@ -23,29 +22,26 @@
 </div>
 <div class="tabs" role="tablist" aria-label="ספר המתכונים שלי" data-tabs>
   <button role="tab" id="tab-mine" aria-selected="true" aria-controls="panel-mine" data-tab-target="mine">המתכונים שלי <span class="tab-count">@mine.Count</span></button>
-  <button role="tab" id="tab-favourites" aria-selected="false" aria-controls="panel-favourites" data-tab-target="favourites">המועדפים שלי <span class="tab-count">@favourites.Count</span></button>
+  <button role="tab" id="tab-favourites" aria-selected="false" aria-controls="panel-favourites" data-tab-target="favourites">המועדפים שלי <span class="tab-count">0</span></button>
   <button role="tab" id="tab-links" aria-selected="false" aria-controls="panel-links" data-tab-target="links">שמרתי מהרשת <span class="tab-count">0</span></button>
 </div>
 <section role="tabpanel" id="panel-mine" aria-labelledby="tab-mine" data-tab-panel="mine">
   <div class="card-grid" data-grid>
     @foreach (var recipe in mine)
     {
+      var status = Status(recipe);
       <div class="status-wrap">
         @await Html.PartialAsync("RecipeCard", recipe)
-        @if (status.TryGetValue(recipe.Slug, out var s))
-        {
-          <span class="status @s.Css">@s.Label</span>
-        }
+        <span class="status @status.Css">@status.Label</span>
       </div>
     }
   </div>
 </section>
 <section role="tabpanel" id="panel-favourites" aria-labelledby="tab-favourites" data-tab-panel="favourites" hidden>
-  <div class="card-grid">
-    @foreach (var recipe in favourites)
-    {
-      @await Html.PartialAsync("RecipeCard", recipe)
-    }
+  <div class="empty-state">
+    <svg width="72" height="60" aria-hidden="true"><use href="#pot"/></svg>
+    <p>עוד לא שמרתם מתכונים במועדפים. לוחצים על הלב שליד מתכון כדי לשמור אותו כאן.</p>
+    <a class="btn-pill navy" href="@Umbraco.SectionUrl("RecipesPage")">לכל המתכונים</a>
   </div>
 </section>
 <section role="tabpanel" id="panel-links" aria-labelledby="tab-links" data-tab-panel="links" hidden>
@@ -55,4 +51,4 @@
     <a class="btn-pill navy" href="@Umbraco.SectionUrl("FoundOnlinePage")">למצאנו ברשת ואהבנו</a>
   </div>
 </section>
-<p class="muted small sample-note">תצוגה לדוגמה, כפי שגלית תראה אותה. הסטטוסים מוצגים כדוגמה בלבד.</p>
+<p class="muted small sample-note">עד שתהיה התחברות (שלב ב׳) מוצגים כאן, לדוגמה, המתכונים של גלית.</p>

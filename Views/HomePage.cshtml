@@ -1,43 +1,56 @@
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
 @{
     Layout = "Shared/_Layout.cshtml";
-    var featured = SampleData.Featured.Select(SampleData.Find).OfType<SampleData.Recipe>().ToList();
+    var heroImage = Model.Value<MediaWithCrops>("heroImage").Sized(2000) ?? "/img/hero-kitchen.jpg";
+    var popular = Recipes.Lines(Model.Value<string>("popularSearches"));
+    var intro = Recipes.Text(Model, "introText");
+    var featured = Model.Value<IEnumerable<IPublishedContent>>("featuredRecipes")?.Select(page => page.ToRecipe()).ToList() ?? [];
+    string Field(string alias) => Recipes.Text(Model, alias) ?? "";
 }
 <section class="container hero">
   <h1 class="sr-only">Broudo's Kitchen – ספר המתכונים של משפחת ברודו</h1>
   <div class="hero-frame">
-    <img src="/img/hero-kitchen.jpg" alt="המטבח של משפחת ברודו עם הסיר הכתום, הלוגו והסלוגן GOOD FOOD · GOOD PEOPLE" width="1024" height="630">
+    <img src="@heroImage" alt="@Field("heroImageAlt")">
     <form class="hero-search" action="@Umbraco.SectionUrl("RecipesPage")" role="search">
       <label for="q" class="sr-only">חיפוש מתכון</label>
       <div class="search-pill">
         <svg width="30" height="30" fill="none" stroke="#E4572E" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><use href="#search"/></svg>
-        <input id="q" name="q" type="search" placeholder="חפשו מתכון, חומר גלם או מילה...">
+        <input id="q" name="q" type="search" placeholder="@Field("searchPlaceholder")">
         <button class="btn-orange" type="submit">חיפוש</button>
       </div>
     </form>
   </div>
-  <div class="chips"><span class="muted">חיפושים פופולריים:</span>
-    @foreach (var tag in SampleData.PopularTags)
-    {
-      <a class="chip" href="@Umbraco.RecipesUrl(query: "#" + tag)">#@tag</a>
-    }
-  </div>
+  @if (popular.Count > 0)
+  {
+    <div class="chips"><span class="muted">חיפושים פופולריים:</span>
+      @foreach (var term in popular)
+      {
+        <a class="chip" href="@Umbraco.RecipesUrl(query: term)">@term</a>
+      }
+    </div>
+  }
 </section>
-<section class="intro">
-  <p>אנחנו משפחת ברודו (כן, עדיין לא קשור לרותי 😊) — משפחה שמבשלת, מארחת ובעיקר אוהבת לאכול. אצלנו המטבח תמיד עובד — מתכונים שעברו במשפחה כבר דורות לצד ניסיונות, המצאות ומתכונים חדשים. אספנו כאן את כל מה שאנחנו אוהבים לבשל ולאכול, ועכשיו גם אתם מוזמנים.</p>
-  <div class="rule"></div>
-</section>
+@if (intro is not null)
+{
+  <section class="intro">
+    <p>@intro</p>
+    <div class="rule"></div>
+  </section>
+}
 <section class="actions">
-  <a class="action navy" href="@Umbraco.SectionUrl("RecipesPage")"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg><strong>כל המתכונים</strong><span class="soft">כל המאגר המשפחתי, לפי קטגוריות ותגיות</span></a>
-  <a class="action light" href="@Umbraco.SectionUrl("FoundOnlinePage")"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#E4572E" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><use href="#link"/></svg><strong class="smaller">מצאנו ברשת ואהבנו</strong><span>המלצות למתכונים מאתרים ומהרשתות</span></a>
-  <a class="action orange" href="@Umbraco.SectionUrl("AddRecipePage")"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v10M7 12h10"/></svg><strong>רוצים להוסיף מתכון?</strong><span>הקלידו, הדביקו מוואטסאפ או צלמו דף מהמחברת</span></a>
+  <a class="action navy" href="@Umbraco.SectionUrl("RecipesPage")"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg><strong>@Field("recipesButtonTitle")</strong><span class="soft">@Field("recipesButtonText")</span></a>
+  <a class="action light" href="@Umbraco.SectionUrl("FoundOnlinePage")"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#E4572E" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><use href="#link"/></svg><strong class="smaller">@Field("linksButtonTitle")</strong><span>@Field("linksButtonText")</span></a>
+  <a class="action orange" href="@Umbraco.SectionUrl("AddRecipePage")"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v10M7 12h10"/></svg><strong>@Field("addButtonTitle")</strong><span>@Field("addButtonText")</span></a>
 </section>
-<section class="container section-pad">
-  <div class="section-head"><div><span class="eyebrow">נבחרו על ידי גלית</span><h2>מתכונים נבחרים</h2></div><a class="more-link" href="@Umbraco.SectionUrl("RecipesPage")">לכל המתכונים ←</a></div>
-  <div class="card-grid">
-    @foreach (var recipe in featured)
-    {
-      @await Html.PartialAsync("RecipeCard", recipe)
-    }
-  </div>
-</section>
+@if (featured.Count > 0)
+{
+  <section class="container section-pad">
+    <div class="section-head"><div>@if (Recipes.Text(Model, "featuredEyebrow") is { } eyebrow) {<span class="eyebrow">@eyebrow</span>}<h2>@Field("featuredTitle")</h2></div><a class="more-link" href="@Umbraco.SectionUrl("RecipesPage")">לכל המתכונים ←</a></div>
+    <div class="card-grid">
+      @foreach (var recipe in featured)
+      {
+        @await Html.PartialAsync("RecipeCard", recipe)
+      }
+    </div>
+  </section>
+}

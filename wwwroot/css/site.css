@@ -252,6 +252,17 @@ main:focus { outline: none; }
 .btn-pill.orange { background: var(--orange-dark); color: #fff; }
 .btn-pill:hover { color: #fff; filter: brightness(1.08); }
 
+/* Gallery thumbnails (only when the recipe has more photos) */
+.thumbs button { padding: 0; border: 2px solid transparent; border-radius: 14px; overflow: hidden; background: var(--peach); aspect-ratio: 4 / 3; }
+.thumbs button img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumbs button[aria-pressed="true"] { border-color: var(--orange-dark); }
+
+/* About: Galit's text from the rich text editor */
+.about-body { display: flex; flex-direction: column; gap: 14px; font-size: 19px; line-height: 1.8; }
+.about-body p { margin: 0; }
+.about-body h2, .about-body h3 { margin-top: 10px; }
+.empty-state .link-thumb svg { opacity: .7; }
+
 /* Recipe without photo or without content yet */
 .no-img-large { aspect-ratio: 4 / 3; border-radius: var(--radius-lg); background: var(--peach); display: flex; align-items: center; justify-content: center; }
 .no-img-large svg { opacity: .6; }

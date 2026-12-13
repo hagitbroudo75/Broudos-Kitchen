@@ -1,32 +1,55 @@
 @* "Found online and loved it" (spec §26): links only, never the recipe itself or its photos. The orange pot with a
-   link icon replaces the external image. Stage A shows one example card with placeholder texts. *@
+   link icon replaces the external image. Each recommendation is a document under this page. *@
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
 @{
     Layout = "Shared/_Layout.cshtml";
-    ViewData["Title"] = "מצאנו ברשת ואהבנו";
+    ViewData["Title"] = Model.Name;
     ViewData["MainClass"] = "container section-pad";
+    var items = Model.Children().Where(item => item.ContentType.Alias == "FoundOnlineItem").ToList();
+    var categories = Umbraco.Categories();
 }
 <div class="page-head">
-  <div><span class="eyebrow">המלצות מהרשת</span><h1>מצאנו ברשת ואהבנו</h1><p class="page-lead">מתכונים שאהבנו באתרים אחרים, באינסטגרם ובפייסבוק. לחיצה פותחת את המתכון המקורי באתר שלו.</p></div>
+  @await Html.PartialAsync("PageHead", Model)
   <a class="btn-pill orange" href="@Umbraco.SectionUrl("AddRecipePage")#link">+ הוספת המלצה</a>
 </div>
-<div class="filters" role="group" aria-label="סינון לפי קטגוריה">
-  <button class="filter" aria-pressed="true">הכל</button>
-  @foreach (var category in SampleData.Categories)
-  {
-    <button class="filter" aria-pressed="false">@category</button>
-  }
-</div>
-<div class="link-list">
-  <a class="link-card" href="#" target="_blank" rel="noopener">
+@if (items.Count == 0)
+{
+  <div class="empty-state">
     <span class="link-thumb" aria-hidden="true"><svg width="56" height="46"><use href="#pot"/></svg><span class="link-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><use href="#link"/></svg></span></span>
-    <span class="link-body">
-      <span class="card-cat">[קטגוריה] · קישור חיצוני</span>
-      <strong class="card-title">[שם המתכון]</strong>
-      <span class="link-source">[שם היוצר או האתר]</span>
-      <span class="link-note">"[הערה אישית של מי שהוסיף את ההמלצה]"</span>
-      <span class="link-meta">נוסף על ידי [שם] · [תאריך]</span>
-    </span>
-  </a>
-</div>
-<p class="muted small">בשלב הזה מוצג כרטיס לדוגמה. ההמלצות האמיתיות יתווספו דרך "רוצים להוסיף מתכון?".</p>
+    <p>עוד אין כאן המלצות. מצאתם מתכון שאהבתם ברשת?</p>
+    <a class="btn-pill navy" href="@Umbraco.SectionUrl("AddRecipePage")#link">הוספת המלצה</a>
+  </div>
+}
+else
+{
+  <div class="filters" role="group" aria-label="סינון לפי קטגוריה" data-filters>
+    <button class="filter" aria-pressed="true" data-cat="הכל">הכל</button>
+    @foreach (var category in categories)
+    {
+      <button class="filter" aria-pressed="false" data-cat="@category.Name">@category.Name</button>
+    }
+  </div>
+  <p class="count" data-count aria-live="polite"></p>
+  <div class="link-list" data-grid>
+    @foreach (var item in items)
+    {
+      var itemCategories = item.Value<IEnumerable<IPublishedContent>>("categories")?.Select(category => category.Name).ToList() ?? [];
+      var date = item.Value<DateTime>("addedDate");
+      var addedBy = Recipes.Text(item, "addedBy");
+      <a class="card link-card" href="@(Recipes.Text(item, "url") ?? "#")" target="_blank" rel="noopener" data-cat="@string.Join('|', itemCategories)" data-search="@item.Name @Recipes.Text(item, "sourceName") @string.Join(' ', itemCategories)">
+        <span class="link-thumb" aria-hidden="true"><svg width="56" height="46"><use href="#pot"/></svg><span class="link-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><use href="#link"/></svg></span></span>
+        <span class="link-body">
+          <span class="card-cat">@(itemCategories.Count > 0 ? string.Join(", ", itemCategories) + " · " : "")קישור חיצוני</span>
+          <strong class="card-title">@item.Name</strong>
+          @if (Recipes.Text(item, "sourceName") is { } source) {<span class="link-source">@source</span>}
+          @if (Recipes.Text(item, "note") is { } note) {<span class="link-note">"@note"</span>}
+          @if (addedBy is not null || date > DateTime.MinValue)
+          {
+            <span class="link-meta">@(addedBy is not null ? "נוסף על ידי " + addedBy : "")@(addedBy is not null && date > DateTime.MinValue ? " · " : "")@(date > DateTime.MinValue ? date.ToString("dd.MM.yyyy") : "")</span>
+          }
+          <span class="sr-only">(נפתח בחלון חדש)</span>
+        </span>
+      </a>
+    }
+  </div>
+}

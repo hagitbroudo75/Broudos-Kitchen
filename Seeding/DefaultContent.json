@@ -1,0 +1,358 @@
+{
+  "_comment": "Default content: the approved prototype's texts only. Loaded at startup into pages that don't exist yet (Seeding/ContentSeeder.cs); content edited in the backoffice is never overwritten. media:file = Seeding/Media/file, category:name and recipe:urlName refer to the documents below.",
+  "home": {
+    "name": "בית",
+    "values": {
+      "heroImage": "media:hero-kitchen.jpg",
+      "heroImageAlt": "המטבח של משפחת ברודו עם הסיר הכתום, הלוגו והסלוגן GOOD FOOD · GOOD PEOPLE",
+      "searchPlaceholder": "חפשו מתכון, חומר גלם או מילה...",
+      "popularSearches": "#שבת\n#חגים\n#קל_להכנה\n#מאפים",
+      "introText": "אנחנו משפחת ברודו (כן, עדיין לא קשור לרותי 😊) — משפחה שמבשלת, מארחת ובעיקר אוהבת לאכול. אצלנו המטבח תמיד עובד — מתכונים שעברו במשפחה כבר דורות לצד ניסיונות, המצאות ומתכונים חדשים. אספנו כאן את כל מה שאנחנו אוהבים לבשל ולאכול, ועכשיו גם אתם מוזמנים.",
+      "recipesButtonTitle": "כל המתכונים",
+      "recipesButtonText": "כל המאגר המשפחתי, לפי קטגוריות ותגיות",
+      "linksButtonTitle": "מצאנו ברשת ואהבנו",
+      "linksButtonText": "המלצות למתכונים מאתרים ומהרשתות",
+      "addButtonTitle": "רוצים להוסיף מתכון?",
+      "addButtonText": "הקלידו, הדביקו מוואטסאפ או צלמו דף מהמחברת",
+      "featuredEyebrow": "נבחרו על ידי גלית",
+      "featuredTitle": "מתכונים נבחרים",
+      "featuredRecipes": [
+        "recipe:honey-cake",
+        "recipe:brownies",
+        "recipe:challah",
+        "recipe:orange-soup"
+      ]
+    }
+  },
+  "sections": [
+    {
+      "type": "AboutPage",
+      "name": "אודות",
+      "urlName": "about",
+      "values": {
+        "eyebrow": "משפחת ברודו",
+        "lead": "אנחנו משפחת ברודו (כן, עדיין לא קשור לרותי 😊) — משפחה שמבשלת, מארחת ובעיקר אוהבת לאכול. אצלנו המטבח תמיד עובד — מתכונים שעברו במשפחה כבר דורות לצד ניסיונות, המצאות ומתכונים חדשים.",
+        "body": "<p>[כאן ייכנס הטקסט המשפחתי המלא של גלית: על המשפחה, על האהבה לבישול ולאירוח, על המתכונים שעברו במשפחה, על הבישול המשותף של גלית ורני, על הילדים ועל הסיבה להקמת האתר.]</p>",
+        "closingText": "האתר הזה הוא בשבילנו ובשבילכם, באהבה רבה. אתם מוזמנים לחפש, לבשל, ליהנות — וגם להוסיף מתכונים משלכם.",
+        "signature": "אוהבת, גלית"
+      }
+    },
+    {
+      "type": "RecipesPage",
+      "name": "כל המתכונים",
+      "urlName": "recipes",
+      "values": {
+        "eyebrow": "המאגר המשפחתי"
+      }
+    },
+    {
+      "type": "CategoriesPage",
+      "name": "קטגוריות",
+      "urlName": "categories",
+      "values": {
+        "eyebrow": "המאגר המשפחתי"
+      }
+    },
+    {
+      "type": "FoundOnlinePage",
+      "name": "מצאנו ברשת ואהבנו",
+      "urlName": "found-online",
+      "values": {
+        "eyebrow": "המלצות מהרשת",
+        "intro": "מתכונים שאהבנו באתרים אחרים, באינסטגרם ובפייסבוק. לחיצה פותחת את המתכון המקורי באתר שלו."
+      }
+    },
+    {
+      "type": "MyRecipeBookPage",
+      "name": "ספר המתכונים שלי",
+      "urlName": "my-recipe-book",
+      "values": {
+        "eyebrow": "האזור שלי"
+      }
+    },
+    {
+      "type": "AddRecipePage",
+      "name": "רוצים להוסיף מתכון?",
+      "urlName": "add-recipe",
+      "values": {
+        "eyebrow": "המאגר המשפחתי",
+        "intro": "מה תרצו להוסיף?"
+      }
+    }
+  ],
+  "children": [
+    {
+      "parent": "CategoriesPage",
+      "type": "CategoryPage",
+      "items": [
+        {
+          "name": "מאפים ולחמים",
+          "values": {}
+        },
+        {
+          "name": "בשרי",
+          "values": {}
+        },
+        {
+          "name": "עוף",
+          "values": {}
+        },
+        {
+          "name": "דגים",
+          "values": {}
+        },
+        {
+          "name": "מרקים",
+          "values": {}
+        },
+        {
+          "name": "סלטים",
+          "values": {}
+        },
+        {
+          "name": "תוספות",
+          "values": {}
+        },
+        {
+          "name": "קינוחים ועוגות",
+          "values": {}
+        }
+      ]
+    },
+    {
+      "parent": "RecipesPage",
+      "type": "RecipePage",
+      "items": [
+        {
+          "name": "חלות חגיגיות",
+          "urlName": "challah",
+          "values": {
+            "ownerName": "מאיה",
+            "creditText": "בהשראת מתכון של בת חן חנושה",
+            "creditUrl": "https://www.instagram.com/reel/DE6qA4bCjw7/",
+            "categories": [
+              "category:מאפים ולחמים"
+            ],
+            "tags": [
+              "חלות",
+              "שבת",
+              "ראש_השנה",
+              "חגים"
+            ],
+            "mainImage": "media:challah.jpg",
+            "mainImageAlt": "חלות חגיגיות קלועות",
+            "yieldQuantity": 2,
+            "yieldText": "חלות גדולות",
+            "totalTime": "4–5 שעות",
+            "difficulty": "בינונית",
+            "kashrut": "פרווה",
+            "ingredientGroups": [
+              {
+                "type": "IngredientGroupBlock",
+                "groupName": "לבצק",
+                "items": [
+                  {
+                    "type": "IngredientBlock",
+                    "name": "קמח חלה",
+                    "quantity": 1,
+                    "unit": "ק\"ג"
+                  },
+                  {
+                    "type": "IngredientBlock",
+                    "name": "מים פושרים",
+                    "quantity": 500,
+                    "unit": "מ\"ל"
+                  },
+                  {
+                    "type": "IngredientBlock",
+                    "name": "שמרים יבשים",
+                    "quantity": 15,
+                    "unit": "גרם"
+                  },
+                  {
+                    "type": "IngredientBlock",
+                    "name": "סוכר",
+                    "quantity": 100,
+                    "unit": "גרם"
+                  },
+                  {
+                    "type": "IngredientBlock",
+                    "name": "מלח",
+                    "quantity": 2,
+                    "unit": "כפיות"
+                  },
+                  {
+                    "type": "IngredientBlock",
+                    "name": "ביצים",
+                    "quantity": 2,
+                    "unit": ""
+                  },
+                  {
+                    "type": "IngredientBlock",
+                    "name": "שמן",
+                    "quantity": 120,
+                    "unit": "מ\"ל"
+                  }
+                ]
+              },
+              {
+                "type": "IngredientGroupBlock",
+                "groupName": "למריחה",
+                "items": [
+                  {
+                    "type": "IngredientBlock",
+                    "name": "דבש",
+                    "quantity": 2,
+                    "unit": "כפות",
+                    "note": "לא חובה, מוסיף טעם וצבע"
+                  }
+                ]
+              }
+            ],
+            "scaleNote": "הכמויות הותאמו. זמני ההתפחה והאפייה וגודל התבנית לא השתנו, וייתכן שיידרשו התאמות.",
+            "steps": [
+              {
+                "type": "StepBlock",
+                "text": "שמים בקערה של המיקסר את הקמח ומעלים את יתר החומרים, ובסוף את המים."
+              },
+              {
+                "type": "StepBlock",
+                "text": "לשים כ־10 דקות עד שמתקבל בצק רך וגמיש."
+              },
+              {
+                "type": "StepBlock",
+                "text": "להוציא מקערת המיקסר וללוש ביד עוד כ־2 דקות."
+              },
+              {
+                "type": "StepBlock",
+                "text": "להחזיר לקערה מעט משומנת, לכסות במגבת רטובה ולתפוח עד שהבצק מכפיל את נפחו (כשעה)."
+              },
+              {
+                "type": "StepBlock",
+                "text": "לחלק את הבצק לכדורים של כ־100 גרם, לכסות במגבת רטובה ולהמתין כ־10 דקות."
+              },
+              {
+                "type": "StepBlock",
+                "text": "לרדד כל כדור למלבן מוארך בערך 15×45 ס\"מ, ולגלגל לגליל דק באורך של כ־20 ס\"מ."
+              },
+              {
+                "type": "StepBlock",
+                "text": "לכסות במגבת רטובה ולתת לגלילים לנוח עוד כ־10 דקות."
+              },
+              {
+                "type": "StepBlock",
+                "text": "מעצבים את החלות באופן שרוצים ומניחים בתבנית מרופדת בנייר אפייה."
+              },
+              {
+                "type": "StepBlock",
+                "text": "מתפיחים שוב 20–45 דקות, עד שהחלות תופחות ונראות אווריריות."
+              },
+              {
+                "type": "StepBlock",
+                "text": "אופים בתנור שחומם מראש ל־180°C עליון ותחתון עם טורבו כ־20 דקות, ממרחים דבש ואופים עוד כ־20 דקות."
+              },
+              {
+                "type": "StepBlock",
+                "text": "אחרי שמוציאים מהתנור מניחים על רשת, מורחים במעט דבש ומכסים במגבת עד שמתקררות."
+              }
+            ],
+            "ownerNotes": "עדיף להשתמש בקמח חלה של \"נפלאות\".\nכמות המים יכולה להשתנות. אם הבצק יבש מדי, להוסיף עוד כ־2 כפות מים.\nלחלה רגילה, לא למרוח דבש למעלה אלא רק ביצה.\nניתן להקפיא חלות לאחר האפייה.",
+            "tip": "להברקה יפה, למרוח ביצה עם מעט חלב או מים, ולא להגזים בכמות כדי לשמור על מראה אחיד.",
+            "visibility": "המאגר המשפחתי",
+            "status": "פורסם",
+            "publishedDate": "2026-09-11",
+            "contentUpdatedDate": "2026-09-15"
+          }
+        },
+        {
+          "name": "בשר מפורק אסייתי",
+          "urlName": "asian-pulled-beef",
+          "values": {
+            "ownerName": "גלית",
+            "categories": [
+              "category:בשרי"
+            ],
+            "visibility": "המאגר המשפחתי",
+            "status": "פורסם"
+          }
+        },
+        {
+          "name": "עוגת דבש",
+          "urlName": "honey-cake",
+          "values": {
+            "ownerName": "סבתא עתליה",
+            "categories": [
+              "category:קינוחים ועוגות"
+            ],
+            "visibility": "המאגר המשפחתי",
+            "status": "פורסם",
+            "mainImage": "media:cake.jpg"
+          }
+        },
+        {
+          "name": "בראוניז",
+          "urlName": "brownies",
+          "values": {
+            "ownerName": "רני",
+            "categories": [
+              "category:קינוחים ועוגות"
+            ],
+            "visibility": "המאגר המשפחתי",
+            "status": "פורסם",
+            "mainImage": "media:brownie.jpg"
+          }
+        },
+        {
+          "name": "מרק כתום",
+          "urlName": "orange-soup",
+          "values": {
+            "ownerName": "גלית",
+            "categories": [
+              "category:מרקים"
+            ],
+            "visibility": "המאגר המשפחתי",
+            "status": "פורסם",
+            "mainImage": "media:soup.jpg"
+          }
+        },
+        {
+          "name": "לחמניות באן מאודות",
+          "urlName": "steamed-bao-buns",
+          "values": {
+            "ownerName": "גלית",
+            "categories": [
+              "category:מאפים ולחמים"
+            ],
+            "visibility": "המאגר המשפחתי",
+            "status": "פורסם",
+            "mainImage": "media:buns.jpg"
+          }
+        },
+        {
+          "name": "ויניגרט חמצמץ על בסיס לימון",
+          "urlName": "lemon-vinaigrette",
+          "values": {
+            "ownerName": "רני",
+            "categories": [
+              "category:סלטים"
+            ],
+            "visibility": "המאגר המשפחתי",
+            "status": "פורסם"
+          }
+        },
+        {
+          "name": "איולי צ'יפוטלה",
+          "urlName": "chipotle-aioli",
+          "values": {
+            "ownerName": "רני",
+            "categories": [
+              "category:תוספות"
+            ],
+            "visibility": "המאגר המשפחתי",
+            "status": "פורסם"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,17 +1,16 @@
 @* One recipe card (home page, all recipes, my recipe book). Without an image: the orange pot. *@
-@model SampleData.Recipe
-@inject Umbraco.Cms.Web.Common.UmbracoHelper Umbraco
-<article class="card" data-cat="@Model.Category" data-search="@Model.Title @Model.Owner @Model.Category @string.Join(' ', Model.Tags ?? [])" data-title="@Model.Title">
-  <a href="@Umbraco.RecipeUrl(Model.Slug)">
-    @if (Model.Image is { } image)
+@model Recipe
+<article class="card" data-cat="@string.Join('|', Model.Categories)" data-search="@Model.Title @Model.Owner @string.Join(' ', Model.Categories) @string.Join(' ', Model.Tags)" data-date="@((Model.Published ?? Model.Page.CreateDate).ToString("yyyy-MM-dd"))">
+  <a href="@Model.Url">
+    @if (Model.MainImage.Crop(600, 450) is { } image)
     {
-      <img src="/img/@image" alt="@Model.Title" loading="lazy">
+      <img src="@image" alt="@Model.ImageAlt" loading="lazy">
     }
     else
     {
       <div class="no-img"><svg width="72" height="60" aria-hidden="true"><use href="#pot"/></svg></div>
     }
-    <div class="card-body"><span class="card-cat">@Model.Category</span><span class="card-title">@Model.Title</span><span class="card-by">מתכון של @Model.Owner</span></div>
+    <div class="card-body">@if (Model.Category is { } category) {<span class="card-cat">@category</span>}<span class="card-title">@Model.Title</span>@if (Model.Owner is { } owner) {<span class="card-by">מתכון של @owner</span>}</div>
   </a>
   <button class="fav-btn" aria-label="שמירה במועדפים: @Model.Title" aria-pressed="false" data-fav><svg width="20" height="20" fill="none" stroke="#C9431D" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><use href="#heart"/></svg></button>
 </article>

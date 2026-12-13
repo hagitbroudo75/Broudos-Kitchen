@@ -1,21 +1,21 @@
-@* Recipe page from design/recipe.html. Stage A: the data comes from SampleData (matched by the page's URL segment).
-   Fields without a value are not shown at all (CLAUDE.md: unknown fields stay empty and are not displayed). *@
+@* Recipe page from design/recipe.html. Fields without a value are not shown at all
+   (CLAUDE.md: unknown fields stay empty and are not displayed). *@
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
 @using System.Globalization
 @{
     Layout = "Shared/_Layout.cshtml";
     ViewData["MainClass"] = "container";
-    var recipe = SampleData.Find(Model.UrlSegment ?? "") ?? new SampleData.Recipe(Model.UrlSegment ?? "", Model.Name ?? "", "", "", null);
+    var recipe = Model.ToRecipe();
     ViewData["Title"] = recipe.Title;
-    var groups = recipe.IngredientGroups ?? [];
-    var steps = recipe.Steps ?? [];
-    var hasFacts = recipe.YieldText is not null || recipe.TotalTime is not null || recipe.Difficulty is not null || recipe.Kashrut is not null;
-    var hasBody = groups.Count > 0 || steps.Count > 0;
+    var groups = recipe.IngredientGroups.Where(group => group.Items.Count > 0).ToList();
+    var steps = recipe.Steps;
+    var hasFacts = recipe.HasFacts;
+    var hasBody = recipe.HasBody;
     var mailSubject = Uri.EscapeDataString("שינוי מתכון – " + recipe.Title);
-    string Qty(SampleData.Ingredient item) => item.Quantity is { } q ? q.ToString(CultureInfo.InvariantCulture) : (item.QuantityText ?? "");
-    string QtyText(SampleData.Ingredient item) => ((item.Quantity is { } q ? SampleData.FormatQuantity(q) : item.QuantityText ?? "") + " " + item.Unit).Trim();
+    string Qty(Ingredient item) => item.Quantity is { } q ? q.ToString(CultureInfo.InvariantCulture) : (item.QuantityText ?? "");
+    string QtyText(Ingredient item) => ((item.Quantity is { } q ? Recipes.FormatQuantity(q) : item.QuantityText ?? "") + " " + item.Unit).Trim();
 }
-<nav class="breadcrumb" aria-label="נתיב"><a href="@Umbraco.Home()?.Url()">בית</a><span aria-hidden="true">›</span><a href="@Umbraco.SectionUrl("RecipesPage")">מתכונים</a>@if (recipe.Category is { Length: > 0 }) {<span aria-hidden="true">›</span><a href="@Umbraco.RecipesUrl(recipe.Category)">@recipe.Category</a>}<span aria-hidden="true">›</span><span aria-current="page">@recipe.Title</span></nav>
+<nav class="breadcrumb" aria-label="נתיב"><a href="@Umbraco.Home()?.Url()">בית</a><span aria-hidden="true">›</span><a href="@Umbraco.SectionUrl("RecipesPage")">מתכונים</a>@if (recipe.Category is { } breadcrumbCategory) {<span aria-hidden="true">›</span><a href="@Umbraco.RecipesUrl(breadcrumbCategory)">@breadcrumbCategory</a>}<span aria-hidden="true">›</span><span aria-current="page">@recipe.Title</span></nav>
 <section class="recipe-top">
   <div class="recipe-info">
     <div class="recipe-title-row">
@@ -23,13 +23,13 @@
       <button class="fav-btn" aria-label="שמירה במועדפים" aria-pressed="false" data-fav><svg width="22" height="22" fill="none" stroke="#C9431D" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><use href="#heart"/></svg></button>
     </div>
     <div class="byline">
-      @if (recipe.Owner is { Length: > 0 })
+      @if (recipe.Owner is not null)
       {
         <span>מתכון של <strong>@recipe.Owner</strong></span>
       }
-      @if (recipe.CreditText is { Length: > 0 })
+      @if (recipe.CreditText is not null)
       {
-        if (recipe.CreditUrl is { Length: > 0 })
+        if (recipe.CreditUrl is not null)
         {
           <a class="ext-link" href="@recipe.CreditUrl" target="_blank" rel="noopener">@recipe.CreditText <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C9431D" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="sr-only">(נפתח בחלון חדש)</span></a>
         }
@@ -40,11 +40,11 @@
       }
     </div>
     <div class="chips">
-      @if (recipe.Category is { Length: > 0 })
+      @foreach (var category in recipe.Categories)
       {
-        <a class="chip primary" href="@Umbraco.RecipesUrl(recipe.Category)">@recipe.Category</a>
+        <a class="chip primary" href="@Umbraco.RecipesUrl(category)">@category</a>
       }
-      @foreach (var tag in recipe.Tags ?? [])
+      @foreach (var tag in recipe.Tags)
       {
         <a class="chip" href="@Umbraco.RecipesUrl(query: "#" + tag)">#@tag</a>
       }
@@ -52,9 +52,9 @@
     @if (hasFacts)
     {
       <div class="facts">
-        @if (recipe.YieldText is not null)
+        @if (recipe.YieldText is not null || recipe.YieldQuantity is not null)
         {
-          <div><span>כמות</span><strong data-yield data-yield-qty="@recipe.YieldQuantity?.ToString(CultureInfo.InvariantCulture)" data-yield-unit="@recipe.YieldText">@(recipe.YieldQuantity is { } y ? SampleData.FormatQuantity(y) + " " : "")@recipe.YieldText</strong></div>
+          <div><span>כמות</span><strong data-yield data-yield-qty="@recipe.YieldQuantity?.ToString(CultureInfo.InvariantCulture)" data-yield-unit="@recipe.YieldText">@((recipe.YieldQuantity is { } y ? Recipes.FormatQuantity(y) + " " : "") + recipe.YieldText)</strong></div>
         }
         @if (recipe.TotalTime is not null) { <div><span>זמן כולל</span><strong>@recipe.TotalTime</strong></div> }
         @if (recipe.Difficulty is not null) { <div><span>רמת קושי</span><strong>@recipe.Difficulty</strong></div> }
@@ -67,15 +67,25 @@
     }
   </div>
   <div class="recipe-media">
-    @if (recipe.Image is { } image)
+    @if (recipe.MainImage.Sized(1200) is { } image)
     {
-      <img src="/img/@image" alt="@(recipe.ImageAlt ?? recipe.Title)">
+      <img src="@image" alt="@recipe.ImageAlt" data-main-image>
     }
     else
     {
       <div class="no-img-large"><svg width="120" height="100" aria-hidden="true"><use href="#pot"/></svg></div>
     }
-    @* Thumbnails only when the recipe has more photos (approved change 3) *@
+    @* Thumbnails only when the recipe has more photos (approved change 3). A click shows the photo large. *@
+    @if (recipe.Gallery.Count > 0)
+    {
+      var photos = (recipe.MainImage is { } main ? new[] { main } : []).Concat(recipe.Gallery).ToList();
+      <div class="thumbs" data-thumbs>
+        @foreach (var (photo, index) in photos.Select((photo, index) => (photo, index)))
+        {
+          <button type="button" data-large="@photo.Sized(1200)" aria-label="תמונה @(index + 1) מתוך @photos.Count" aria-pressed="@(index == 0 ? "true" : "false")"><img src="@photo.Crop(300, 225)" alt="" loading="lazy"></button>
+        }
+      </div>
+    }
   </div>
 </section>
 
@@ -96,7 +106,7 @@
             <label for="factor-input">פי כמה?</label>
             <input id="factor-input" type="number" inputmode="decimal" min="0.25" max="10" step="0.25" value="1.5" data-factor-input>
           </div>
-          @if (recipe.ScaleNote is { Length: > 0 })
+          @if (recipe.ScaleNote is not null)
           {
             <p class="scale-note" data-scale-note hidden>@recipe.ScaleNote</p>
           }
@@ -118,13 +128,13 @@
       @if (recipe.OwnerNotes is { Count: > 0 } notes)
       {
         <div class="notes-box">
-          <h3>הערות של @recipe.Owner</h3>
+          <h3>@(recipe.Owner is { } noteOwner ? "הערות של " + noteOwner : "הערות")</h3>
           <ul>
             @foreach (var note in notes) { <li>@note</li> }
           </ul>
         </div>
       }
-      @if (recipe.Tip is { Length: > 0 })
+      @if (recipe.Tip is not null)
       {
         <div class="panel tip">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9431D" stroke-width="2" stroke-linecap="round" aria-hidden="true" class="flex-none"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>
@@ -153,10 +163,8 @@ else
 
 <section class="panel comments">
   <h2>הערות</h2>
-  @if (hasBody)
-  {
-    <div class="comment"><span class="avatar" aria-hidden="true">ר</span><div><div class="comment-meta"><strong>רני</strong> · 20.09.2026</div><div>[דוגמה להערה של בן משפחה]</div></div></div>
-  }
+  @* Stage E: the members' comments *@
+  <p class="muted">עוד אין הערות.</p>
   <form class="comment-form"><label for="c" class="sr-only">הוספת הערה</label><input id="c" placeholder="הוסיפו הערה, טיפ או חוויה מהבישול..."><button class="btn-navy" type="button">פרסום הערה</button></form>
 </section>
 

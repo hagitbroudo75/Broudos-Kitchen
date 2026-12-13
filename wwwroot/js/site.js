@@ -47,7 +47,7 @@
       items().forEach((item) => {
         const card = item.matches('.card') ? item : $('.card', item);
         const text = (card.dataset.search || '').replace(/_/g, ' ').toLowerCase();
-        const show = (cat === 'הכל' || card.dataset.cat === cat) && words.every((w) => text.includes(w));
+        const show = (cat === 'הכל' || (card.dataset.cat || '').split('|').includes(cat)) && words.every((w) => text.includes(w));
         item.hidden = !show;
         if (show) n++;
       });
@@ -89,6 +89,16 @@
     const wanted = new URLSearchParams(location.search).get('tab');
     if (wanted && $(`[data-tab-target="${wanted}"]`, tabs)) openTab(wanted);
   }
+
+  // Recipe gallery: a thumbnail shows its photo large
+  const thumbs = $('[data-thumbs]');
+  const mainImage = $('[data-main-image]');
+  if (thumbs && mainImage) thumbs.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-large]');
+    if (!b) return;
+    mainImage.src = b.dataset.large;
+    $$('[data-large]', thumbs).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  });
 
   // Quantity scaling – changes the display only, never the stored recipe.
   // Non-numeric amounts ("לפי הטעם") are not scaled; times, temperatures and pan sizes are never scaled.

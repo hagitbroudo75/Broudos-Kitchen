@@ -2,7 +2,7 @@
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
 @{
     Layout = "Shared/_Layout.cshtml";
-    ViewData["Title"] = "רוצים להוסיף מתכון?";
+    ViewData["Title"] = Model.Name;
     ViewData["MainClass"] = "container section-pad";
     var ways = new[]
     {
@@ -13,7 +13,7 @@
     };
 }
 <div class="page-head">
-  <div><span class="eyebrow">המאגר המשפחתי</span><h1>רוצים להוסיף מתכון?</h1><p class="page-lead">מה תרצו להוסיף?</p></div>
+  @await Html.PartialAsync("PageHead", Model)
 </div>
 <div class="choice-grid">
   <a class="choice orange" href="#new"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v10M7 12h10"/></svg><strong>מתכון חדש</strong><span>מתכון מלא לספר האישי שלכם או למאגר המשפחתי</span></a>

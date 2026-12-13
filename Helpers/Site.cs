@@ -18,13 +18,6 @@ public static class Site
     public static string SectionUrl(this UmbracoHelper umbraco, string alias)
         => umbraco.Section(alias)?.Url() ?? "#";
 
-    /// <summary>The recipe page with this URL segment, e.g. "challah".</summary>
-    public static IPublishedContent? RecipePage(this UmbracoHelper umbraco, string slug)
-        => umbraco.Section("RecipesPage")?.Children().FirstOrDefault(page => page.UrlSegment == slug);
-
-    public static string RecipeUrl(this UmbracoHelper umbraco, string slug)
-        => umbraco.RecipePage(slug)?.Url() ?? "#";
-
     /// <summary>The all-recipes page filtered by a category, a tag (#…) or a search term.</summary>
     public static string RecipesUrl(this UmbracoHelper umbraco, string? category = null, string? query = null)
     {
