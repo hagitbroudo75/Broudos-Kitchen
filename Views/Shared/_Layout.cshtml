@@ -1,0 +1,76 @@
+@* Header with the pot menu, and the footer, from the approved prototype (design/). *@
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
+@{
+    Layout = null;
+    var title = ViewData["Title"] as string;
+    var pageTitle = title is { Length: > 0 } ? title + " – Broudo's Kitchen" : "Broudo's Kitchen – ספר המתכונים של משפחת ברודו";
+    var section = Model.ContentType.Alias == "RecipePage" ? "RecipesPage" : Model.ContentType.Alias;
+    string Current(string alias) => section == alias ? "page" : "false";
+    var mainNav = new[]
+    {
+        ("כל המתכונים", "RecipesPage"),
+        ("קטגוריות", "CategoriesPage"),
+        ("מצאנו ברשת ואהבנו", "FoundOnlinePage"),
+        ("אודות", "AboutPage"),
+    };
+}
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>@pageTitle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@900&family=Rubik:wght@400;500;700;800&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="pot" viewBox="0 0 48 40"><rect x="20" y="2" width="8" height="5" rx="2" fill="#E4572E"/><path d="M6 12 Q24 3 42 12 Z" fill="#E4572E"/><rect x="4" y="12" width="40" height="3" rx="1.5" fill="#C9431D"/><path d="M8 15 H40 V30 Q40 37 33 37 H15 Q8 37 8 30 Z" fill="#E4572E"/><rect x="0" y="18" width="9" height="4" rx="2" fill="#E4572E"/><rect x="39" y="18" width="9" height="4" rx="2" fill="#E4572E"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.2 3.4 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 6 3.7 4.5 7.3C19.5 16.4 12 21 12 21z"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+</svg>
+<a class="skip-link" href="#main">דילוג לתוכן</a>
+<header class="site-header">
+  <div class="container">
+    <a href="@Umbraco.Home()?.Url()" class="logo"><span class="logo-word" dir="ltr">Broudo's <span class="k">Kitchen</span></span><span class="logo-tag" dir="ltr">GOOD FOOD · GOOD PEOPLE</span></a>
+    <nav class="main-nav" aria-label="ניווט ראשי">
+      @foreach (var (label, alias) in mainNav)
+      {
+        <a href="@Umbraco.SectionUrl(alias)" aria-current="@Current(alias)">@label</a>
+      }
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="@Umbraco.SectionUrl("RecipesPage")#s" aria-label="חיפוש"><svg width="20" height="20" fill="none" stroke="#1C2E5E" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><use href="#search"/></svg></a>
+      <button class="pot-btn" aria-expanded="false" aria-controls="pot-menu" data-pot-toggle><svg width="34" height="28" aria-hidden="true"><use href="#pot"/></svg>תפריט</button>
+    </div>
+  </div>
+  <nav class="pot-menu" id="pot-menu" aria-label="תפריט הסיר" hidden>
+    <span class="group">כללי</span>
+    <a href="@Umbraco.Home()?.Url()">בית</a>
+    <a href="@Umbraco.SectionUrl("AboutPage")">אודות</a>
+    <a href="@Umbraco.SectionUrl("CategoriesPage")">קטגוריות</a>
+    <a href="@Umbraco.SectionUrl("RecipesPage")">כל המתכונים</a>
+    <a href="@Umbraco.SectionUrl("FoundOnlinePage")">מצאנו ברשת ואהבנו</a>
+    <hr>
+    <span class="group">האזור שלי</span>
+    <a href="@Umbraco.SectionUrl("MyRecipeBookPage")">ספר המתכונים שלי</a>
+    <a href="@Umbraco.SectionUrl("MyRecipeBookPage")?tab=favourites">המועדפים שלי</a>
+    <a href="@Umbraco.SectionUrl("AddRecipePage")" class="add">+ רוצים להוסיף מתכון?</a>
+    <a href="#">החשבון שלי</a>
+    @* Stage B: shown to the site admin only *@
+    <a href="/umbraco">ניהול האתר</a>
+    <a href="#" class="muted">יציאה</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1" class="@(ViewData["MainClass"] as string)">
+@RenderBody()
+</main>
+@await RenderSectionAsync("AfterMain", required: false)
+<footer class="site-footer"><div dir="ltr">Broudo's Kitchen 2026</div></footer>
+<script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>כל המתכונים – Broudo's Kitchen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@900&family=Rubik:wght@400;500;700;800&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="pot" viewBox="0 0 48 40"><rect x="20" y="2" width="8" height="5" rx="2" fill="#E4572E"/><path d="M6 12 Q24 3 42 12 Z" fill="#E4572E"/><rect x="4" y="12" width="40" height="3" rx="1.5" fill="#C9431D"/><path d="M8 15 H40 V30 Q40 37 33 37 H15 Q8 37 8 30 Z" fill="#E4572E"/><rect x="0" y="18" width="9" height="4" rx="2" fill="#E4572E"/><rect x="39" y="18" width="9" height="4" rx="2" fill="#E4572E"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.2 3.4 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 6 3.7 4.5 7.3C19.5 16.4 12 21 12 21z"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+</svg>
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo"><span class="logo-word" dir="ltr">Broudo's <span class="k">Kitchen</span></span><span class="logo-tag" dir="ltr">GOOD FOOD · GOOD PEOPLE</span></a>
+    <nav class="main-nav" aria-label="ניווט ראשי">
+      <a href="recipes.html">כל המתכונים</a><a href="recipes.html">קטגוריות</a><a href="#">מצאנו ברשת ואהבנו</a><a href="#">אודות</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="recipes.html" aria-label="חיפוש"><svg width="20" height="20" fill="none" stroke="#1C2E5E" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><use href="#search"/></svg></a>
+      <button class="pot-btn" aria-expanded="false" aria-controls="pot-menu" data-pot-toggle><svg width="34" height="28" aria-hidden="true"><use href="#pot"/></svg>תפריט</button>
+    </div>
+  </div>
+  <nav class="pot-menu" id="pot-menu" aria-label="תפריט הסיר" hidden>
+    <span class="group">כללי</span>
+    <a href="index.html">בית</a><a href="#">אודות</a><a href="recipes.html">קטגוריות</a><a href="recipes.html">כל המתכונים</a><a href="#">מצאנו ברשת ואהבנו</a>
+    <hr>
+    <span class="group">האזור שלי</span>
+    <a href="#">ספר המתכונים שלי</a><a href="#">המועדפים שלי</a><a href="#" class="add">+ רוצים להוסיף מתכון?</a><a href="#">החשבון שלי</a><a href="#">ניהול האתר</a><a href="#" style="color:#6B6F80">יציאה</a>
+  </nav>
+</header>
+<main class="container" style="padding-bottom:64px">
+  <div class="page-head">
+    <div><span class="eyebrow">המאגר המשפחתי</span><h1>כל המתכונים</h1></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <label for="s" class="sr-only">חיפוש במתכונים</label><input id="s" class="field" type="search" placeholder="חפשו מתכון, חומר גלם או מילה..." style="width:300px;max-width:100%">
+      <label for="o" style="font-size:15px;color:#6B6F80">מיון</label><select id="o" class="field"><option>החדשים ביותר</option><option>לפי שם</option></select>
+    </div>
+  </div>
+  <div class="filters" role="group" aria-label="סינון לפי קטגוריה" data-filters>
+    <button class="filter" aria-pressed="true" data-cat="הכל">הכל</button>
+    <button class="filter" aria-pressed="false" data-cat="מאפים ולחמים">מאפים ולחמים</button>
+    <button class="filter" aria-pressed="false" data-cat="בשרי">בשרי</button>
+    <button class="filter" aria-pressed="false" data-cat="עוף">עוף</button>
+    <button class="filter" aria-pressed="false" data-cat="דגים">דגים</button>
+    <button class="filter" aria-pressed="false" data-cat="מרקים">מרקים</button>
+    <button class="filter" aria-pressed="false" data-cat="סלטים">סלטים</button>
+    <button class="filter" aria-pressed="false" data-cat="תוספות">תוספות</button>
+    <button class="filter" aria-pressed="false" data-cat="קינוחים ועוגות">קינוחים ועוגות</button>
+  </div>
+  <p data-count style="margin:0 0 16px;font-size:15px;color:#6B6F80"></p>
+  <div class="card-grid" data-grid>
+<article class="card" data-cat="מאפים ולחמים"><a href="recipe.html"><img src="img/challah.jpg" alt="חלות חגיגיות"><div class="card-body"><span class="card-cat">מאפים ולחמים</span><span class="card-title">חלות חגיגיות</span><span class="card-by">מתכון של מאיה</span></div></a><button class="fav-btn" aria-label="שמירה במועדפים" aria-pressed="false" data-fav><svg width="20" height="20" fill="none" stroke="#E4572E" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><use href="#heart"/></svg></button></article>
+<article class="card" data-cat="בשרי"><a href="recipe.html"><div class="no-img"><svg width="72" height="60" aria-hidden="true"><use href="#pot"/></svg></div><div class="card-body"><span class="card-cat">בשרי</span><span class="card-title">בשר מפורק אסייתי</span><span class="card-by">מתכון של גלית</span></div></a><button class="fav-btn" aria-label="שמירה במועדפים" aria-pressed="false" data-fav><svg width="20" height="20" fill="none" stroke="#E4572E" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><use href="#heart"/></svg></button></article>
+<article class="card" data-cat="קינוחים ועוגות"><a href="recipe.html"><img src="img/cake.jpg" alt="עוגת דבש"><div class="card-body"><span class="card-cat">קינוחים ועוגות</span><span class="card-title">עוגת דבש</span><span class="card-by">מתכון של סבתא עתליה</span></div></a><button class="fav-btn" aria-label="שמירה במועדפים" aria-pressed="false" data-fav><svg width="20" height="20" fill="none" stroke="#E4572E" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><use href="#heart"/></svg></button></article>
+<article class="card" data-cat="קינוחים ועוגות"><a href="recipe.html"><img src="img/brownie.jpg" alt="בראוניז"><div class="card-body"><span class="card-cat">קינוחים ועוגות</span><span class="card-title">בראוניז</span><span class="card-by">מתכון של רני</span></div></a><button class="fav-btn" aria-label="שמירה במועדפים" aria-pressed="false" data-fav><svg width="20" height="20" fill="none" stroke="#E4572E" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><use href="#heart"/></svg></button></article>
+<article class="card" data-cat="מרקים"><a href="recipe.html"><img src="img/soup.jpg" alt="מרק כתום"><div class="card-body"><span class="card-cat">מרקים</span><span class="card-title">מרק כתום</span><span class="card-by">מתכון של גלית</span></div></a><button class="fav-btn" aria-label="שמירה במועדפים" aria-pressed="false" data-fav><svg width="20" height="20" fill="none" stroke="#E4572E" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><use href="#heart"/></svg></button></article>
+<article class="card" data-cat="מאפים ולחמים"><a href="recipe.html"><img src="img/buns.jpg" alt="לחמניות באן מאודות"><div class="card-body"><span class="card-cat">מאפים ולחמים</span><span class="card-title">לחמניות באן מאודות</span><span class="card-by">מתכון של גלית</span></div></a><button class="fav-btn" aria-label="שמירה במועדפים" aria-pressed="false" data-fav><svg width="20" height="20" fill="none" stroke="#E4572E" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><use href="#heart"/></svg></button></article>
+<article class="card" data-cat="סלטים"><a href="recipe.html"><div class="no-img"><svg width="72" height="60" aria-hidden="true"><use href="#pot"/></svg></div><div class="card-body"><span class="card-cat">סלטים</span><span class="card-title">ויניגרט חמצמץ על בסיס לימון</span><span class="card-by">מתכון של רני</span></div></a><button class="fav-btn" aria-label="שמירה במועדפים" aria-pressed="false" data-fav><svg width="20" height="20" fill="none" stroke="#E4572E" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><use href="#heart"/></svg></button></article>
+<article class="card" data-cat="תוספות"><a href="recipe.html"><div class="no-img"><svg width="72" height="60" aria-hidden="true"><use href="#pot"/></svg></div><div class="card-body"><span class="card-cat">תוספות</span><span class="card-title">איולי צ'יפוטלה</span><span class="card-by">מתכון של רני</span></div></a><button class="fav-btn" aria-label="שמירה במועדפים" aria-pressed="false" data-fav><svg width="20" height="20" fill="none" stroke="#E4572E" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><use href="#heart"/></svg></button></article>
+  </div>
+</main>
+<footer class="site-footer"><div dir="ltr">Broudo's Kitchen 2026</div></footer>
+<script src="js/site.js"></script>
+</body>
+</html>

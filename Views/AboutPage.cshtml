@@ -1,0 +1,22 @@
+@* About (spec §9): Galit's full family text is still to come; nothing may be added that she did not provide. *@
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
+@{
+    Layout = "Shared/_Layout.cshtml";
+    ViewData["Title"] = "אודות";
+    ViewData["MainClass"] = "container section-pad";
+}
+<article class="about">
+  <span class="eyebrow">משפחת ברודו</span>
+  <h1>אודות</h1>
+  <p class="lead">אנחנו משפחת ברודו (כן, עדיין לא קשור לרותי 😊) — משפחה שמבשלת, מארחת ובעיקר אוהבת לאכול. אצלנו המטבח תמיד עובד — מתכונים שעברו במשפחה כבר דורות לצד ניסיונות, המצאות ומתכונים חדשים.</p>
+  <p class="placeholder">[כאן ייכנס הטקסט המשפחתי המלא של גלית: על המשפחה, על האהבה לבישול ולאירוח, על המתכונים שעברו במשפחה, על הבישול המשותף של גלית ורני, על הילדים ועל הסיבה להקמת האתר.]</p>
+  <div class="rule"></div>
+  <blockquote class="signoff">
+    <p>האתר הזה הוא בשבילנו ובשבילכם, באהבה רבה. אתם מוזמנים לחפש, לבשל, ליהנות — וגם להוסיף מתכונים משלכם.</p>
+    <footer>אוהבת, גלית</footer>
+  </blockquote>
+  <div class="about-actions">
+    <a class="btn-pill navy" href="@Umbraco.SectionUrl("RecipesPage")">לכל המתכונים</a>
+    <a class="btn-pill orange" href="@Umbraco.SectionUrl("AddRecipePage")">רוצים להוסיף מתכון?</a>
+  </div>
+</article>

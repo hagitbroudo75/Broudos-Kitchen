@@ -1,0 +1,28 @@
+@* Categories (approved change 7): one tile per category, with the photo of its first recipe that has one. *@
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
+@{
+    Layout = "Shared/_Layout.cshtml";
+    ViewData["Title"] = "קטגוריות";
+    ViewData["MainClass"] = "container section-pad";
+}
+<div class="page-head">
+  <div><span class="eyebrow">המאגר המשפחתי</span><h1>קטגוריות</h1></div>
+</div>
+<div class="cat-grid">
+  @foreach (var category in SampleData.Categories)
+  {
+    var recipes = SampleData.Recipes.Where(recipe => recipe.Category == category).ToList();
+    var image = recipes.Select(recipe => recipe.Image).FirstOrDefault(value => value is not null);
+    <a class="cat-tile" href="@Umbraco.RecipesUrl(category)">
+      @if (image is not null)
+      {
+        <img src="/img/@image" alt="" loading="lazy">
+      }
+      else
+      {
+        <span class="no-img"><svg width="64" height="54" aria-hidden="true"><use href="#pot"/></svg></span>
+      }
+      <span class="cat-body"><strong>@category</strong><span>@(recipes.Count switch { 0 => "אין עדיין מתכונים", 1 => "מתכון אחד", var n => n + " מתכונים" })</span></span>
+    </a>
+  }
+</div>

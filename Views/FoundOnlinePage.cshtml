@@ -1,0 +1,32 @@
+@* "Found online and loved it" (spec §26): links only, never the recipe itself or its photos. The orange pot with a
+   link icon replaces the external image. Stage A shows one example card with placeholder texts. *@
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
+@{
+    Layout = "Shared/_Layout.cshtml";
+    ViewData["Title"] = "מצאנו ברשת ואהבנו";
+    ViewData["MainClass"] = "container section-pad";
+}
+<div class="page-head">
+  <div><span class="eyebrow">המלצות מהרשת</span><h1>מצאנו ברשת ואהבנו</h1><p class="page-lead">מתכונים שאהבנו באתרים אחרים, באינסטגרם ובפייסבוק. לחיצה פותחת את המתכון המקורי באתר שלו.</p></div>
+  <a class="btn-pill orange" href="@Umbraco.SectionUrl("AddRecipePage")#link">+ הוספת המלצה</a>
+</div>
+<div class="filters" role="group" aria-label="סינון לפי קטגוריה">
+  <button class="filter" aria-pressed="true">הכל</button>
+  @foreach (var category in SampleData.Categories)
+  {
+    <button class="filter" aria-pressed="false">@category</button>
+  }
+</div>
+<div class="link-list">
+  <a class="link-card" href="#" target="_blank" rel="noopener">
+    <span class="link-thumb" aria-hidden="true"><svg width="56" height="46"><use href="#pot"/></svg><span class="link-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><use href="#link"/></svg></span></span>
+    <span class="link-body">
+      <span class="card-cat">[קטגוריה] · קישור חיצוני</span>
+      <strong class="card-title">[שם המתכון]</strong>
+      <span class="link-source">[שם היוצר או האתר]</span>
+      <span class="link-note">"[הערה אישית של מי שהוסיף את ההמלצה]"</span>
+      <span class="link-meta">נוסף על ידי [שם] · [תאריך]</span>
+    </span>
+  </a>
+</div>
+<p class="muted small">בשלב הזה מוצג כרטיס לדוגמה. ההמלצות האמיתיות יתווספו דרך "רוצים להוסיף מתכון?".</p>

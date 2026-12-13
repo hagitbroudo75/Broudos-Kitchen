@@ -1,0 +1,28 @@
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
+@{
+    Layout = "Shared/_Layout.cshtml";
+    ViewData["Title"] = "כל המתכונים";
+    ViewData["MainClass"] = "container section-pad";
+    // ?cat= and ?q= (from the categories page, the tags and the home page search) preselect the filter in site.js
+}
+<div class="page-head">
+  <div><span class="eyebrow">המאגר המשפחתי</span><h1>כל המתכונים</h1></div>
+  <div class="page-tools">
+    <label for="s" class="sr-only">חיפוש במתכונים</label><input id="s" class="field search-field" type="search" placeholder="חפשו מתכון, חומר גלם או מילה..." data-search-input>
+    <label for="o" class="muted small">מיון</label><select id="o" class="field" data-sort><option value="new">החדשים ביותר</option><option value="name">לפי שם</option></select>
+  </div>
+</div>
+<div class="filters" role="group" aria-label="סינון לפי קטגוריה" data-filters>
+  <button class="filter" aria-pressed="true" data-cat="הכל">הכל</button>
+  @foreach (var category in SampleData.Categories)
+  {
+    <button class="filter" aria-pressed="false" data-cat="@category">@category</button>
+  }
+</div>
+<p class="count" data-count aria-live="polite"></p>
+<div class="card-grid" data-grid>
+  @foreach (var recipe in SampleData.Recipes)
+  {
+    @await Html.PartialAsync("RecipeCard", recipe)
+  }
+</div>

@@ -1,0 +1,48 @@
+@* "Want to add a recipe?" (spec §19–20). Stage A: the choice screen and the ways in; the forms come in stage D. *@
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
+@{
+    Layout = "Shared/_Layout.cshtml";
+    ViewData["Title"] = "רוצים להוסיף מתכון?";
+    ViewData["MainClass"] = "container section-pad";
+    var ways = new[]
+    {
+        ("הקלדה", "ממלאים שם, חומרים ושלבי הכנה בעצמכם", "M4 20h4L19 9l-4-4L4 16zM14 6l4 4"),
+        ("הדבקת טקסט", "מוואטסאפ, ממייל או מכל מקום אחר", "M9 4h6v3H9zM7 6H5v15h14V6h-2M8 12h8M8 16h6"),
+        ("קובץ Word או PDF", "מעלים את הקובץ, והמקור נשמר", "M6 2h8l4 4v16H6zM14 2v4h4M9 13h6M9 17h6"),
+        ("צילום", "דף מודפס או מתכון בכתב יד מהמחברת", "M3 7h4l2-3h6l2 3h4v13H3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"),
+    };
+}
+<div class="page-head">
+  <div><span class="eyebrow">המאגר המשפחתי</span><h1>רוצים להוסיף מתכון?</h1><p class="page-lead">מה תרצו להוסיף?</p></div>
+</div>
+<div class="choice-grid">
+  <a class="choice orange" href="#new"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v10M7 12h10"/></svg><strong>מתכון חדש</strong><span>מתכון מלא לספר האישי שלכם או למאגר המשפחתי</span></a>
+  <a class="choice light" href="#link"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#C9431D" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><use href="#link"/></svg><strong>מצאנו ברשת ואהבנו</strong><span>קישור למתכון שאהבתם באתר אחר או ברשתות</span></a>
+</div>
+
+<section id="new" class="panel add-section">
+  <h2>איך תרצו להוסיף את המתכון?</h2>
+  <p class="muted">בכל דרך שתבחרו, תקבלו טיוטה לבדיקה לפני שהמתכון נשמר. שום פרט לא יומצא: מה שלא מופיע במקור יישאר ריק.</p>
+  <div class="ways">
+    @foreach (var (title, text, path) in ways)
+    {
+      <button class="way" type="button" disabled aria-describedby="stage-note"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9431D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="@path"/></svg><strong>@title</strong><span>@text</span></button>
+    }
+  </div>
+  <fieldset class="privacy">
+    <legend>מי יראה את המתכון?</legend>
+    <label><input type="radio" name="visibility" value="private" checked disabled> <strong>רק אני</strong> <span>המתכון יופיע רק בספר המתכונים שלכם</span></label>
+    <label><input type="radio" name="visibility" value="shared" disabled> <strong>המאגר המשפחתי</strong> <span>כל בני המשפחה יוכלו לראות אותו (אחרי אישור של גלית)</span></label>
+  </fieldset>
+</section>
+
+<section id="link" class="panel add-section">
+  <h2>הוספת המלצה מהרשת</h2>
+  <p class="muted">מדביקים קישור, ואנחנו ננסה להשלים את שם המתכון והמקור. את המתכון עצמו ואת התמונות לא מעתיקים, רק את הקישור.</p>
+  <div class="link-form">
+    <label for="link-url" class="sr-only">קישור למתכון</label>
+    <input id="link-url" class="field" type="url" dir="ltr" placeholder="https://" disabled aria-describedby="stage-note">
+    <button class="btn-navy" type="button" disabled>המשך</button>
+  </div>
+</section>
+<p id="stage-note" class="muted small sample-note">ההוספה עצמה תופעל בשלב ד׳. בשלב הזה מוצג רק המסך.</p>
