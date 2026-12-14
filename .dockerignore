@@ -1,0 +1,10 @@
+bin/
+obj/
+umbraco/Data/
+umbraco/Logs/
+wwwroot/media/
+docs/
+design/
+tools/
+appsettings.Local.json
+**/.DS_Store
